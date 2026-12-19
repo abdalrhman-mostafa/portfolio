@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abdalrhman Mostafa · DevOps Engineer</title>
+<meta name="description" content="Abdalrhman Mostafa, DevOps engineer in Cairo. Pipelines, GitOps, Kubernetes and observability. Selected work: Azbakeya, PayOps.">
+<meta property="og:title" content="Abdalrhman Mostafa · DevOps Engineer">
+<meta property="og:description" content="DevOps engineer in Cairo. Pipelines, GitOps, Kubernetes and observability.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500&family=Archivo+Narrow:wght@600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest:#0A1F16;
+    --cream:#F2EDE2;
+    --jade:#1FA37A;
+    --coral:#FF6B4A;
+    --shell:1240px;
+    --ease:cubic-bezier(.16,1,.3,1);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--forest);color:var(--cream)}
+  body{font-family:"Archivo",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+  .shell{max-width:var(--shell);margin:0 auto;padding:0 40px;position:relative;z-index:2}
+  .nav{display:flex;justify-content:space-between;align-items:center;padding:24px 0 0;font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#7E9A8C}
+  .nav b{color:var(--cream);font-weight:400}
+  .nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0}
+
+
+  .name{padding:30px 40px 0;position:relative;z-index:4}
+  .name .row{display:block;overflow:hidden;padding-bottom:.02em}
+  .name .row>span{display:block;transform:translateY(112%);animation:rise 1.05s var(--ease) forwards}
+  .name .row:nth-child(2)>span{animation-delay:.08s}
+  @keyframes rise{to{transform:none}}
+  .name .fit{display:inline-block;white-space:nowrap;font-family:"Archivo Black",sans-serif;font-weight:400;line-height:.84;letter-spacing:-.05em;text-transform:uppercase;color:var(--cream)}
+  .name .row.two{display:flex;align-items:flex-end;gap:.1em}
+  .name .block{flex:0 0 auto;width:26px;height:26px;background:var(--coral);margin-bottom:14px;transform:translateY(112%);animation:rise 1.05s var(--ease) .16s forwards}
+  .bands{position:relative;padding:22px 0 0;overflow:hidden}
+  .band{white-space:nowrap;font-family:"Archivo Narrow",Archivo,sans-serif;font-weight:600;font-size:clamp(58px,8.8vw,136px);line-height:.94;letter-spacing:-.01em;text-transform:uppercase;will-change:transform}
+  .band.solid{color:var(--jade)}
+  .band.outline{color:transparent;-webkit-text-stroke:.017em rgba(242,237,226,.34)}
+  .band.accent{color:transparent;-webkit-text-stroke:.017em rgba(255,107,74,.85)}
+  .band span{margin-right:.18em}
+
+  .core{position:relative;z-index:3;margin:46px auto 0;max-width:760px;text-align:center;padding:0 20px 26px}
+  .eyebrow{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--jade);margin:0 0 16px}
+  h1{margin:0;font-family:"Archivo",sans-serif;font-weight:500;font-size:clamp(30px,3.6vw,46px);line-height:1.08;letter-spacing:-.03em}
+  h1 em{font-style:normal;color:var(--coral)}
+  .sub{margin:18px auto 0;max-width:44ch;font-size:15.5px;line-height:1.6;color:#B9CBBF}
+  .cta{display:inline-flex;gap:10px;margin-top:24px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+  .cta a{color:var(--forest);background:var(--coral);text-decoration:none;padding:11px 18px}
+  .cta a.ghost{background:transparent;color:var(--cream);border:1px solid rgba(242,237,226,.3)}
+
+  .stack{padding:30px 0 90px}
+  .stackhead{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(242,237,226,.16);padding-top:18px}
+  h2{margin:0;font-family:"Archivo Black",sans-serif;font-size:clamp(24px,2.6vw,34px);letter-spacing:-.02em;text-transform:uppercase}
+  .stackhead span{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#7E9A8C}
+  .words{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:26px}
+  .word{font-family:"Archivo",sans-serif;font-size:clamp(20px,2.5vw,34px);letter-spacing:-.03em;color:#8FA79A;transition:color .3s}
+  .word:hover{color:var(--coral)}
+  .word i{font-style:normal;color:var(--jade);font-size:.5em;vertical-align:super;margin-left:2px;font-family:"JetBrains Mono",monospace}
+  .foot{margin-top:44px;display:flex;gap:10px 0;flex-wrap:wrap;align-items:center;font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#D7E4DA;border-top:1px solid rgba(242,237,226,.16);padding-top:18px}
+  .foot span{display:inline-flex;align-items:center;gap:14px}
+  .foot span+span::before{content:"";width:5px;height:5px;background:var(--jade);display:inline-block;margin:0 14px 0 4px}
+
+
+  .sec{padding:54px 0 0}
+  .shead{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(242,237,226,.16);padding-top:18px}
+  .shead h2{margin:0;font-family:"Archivo Black",sans-serif;font-size:clamp(24px,2.6vw,34px);letter-spacing:-.02em;text-transform:uppercase}
+  .shead span{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#9FB6A8}
+  .job{display:grid;grid-template-columns:60px 1fr;gap:22px;padding:26px 0;border-bottom:1px solid rgba(242,237,226,.12)}
+  .job .jn{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;color:var(--jade);padding-top:16px}
+  .job .jtop{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+  .job h3{margin:0;font-family:"Archivo Black",sans-serif;font-size:clamp(32px,5vw,68px);line-height:.94;letter-spacing:-.035em;text-transform:uppercase}
+  .job p{margin:0;max-width:58ch;font-size:15px;line-height:1.62;color:#C3D3C8}
+  .tags{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:18px;font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#9FB6A8}
+  .tags span{border:1px solid rgba(242,237,226,.2);padding:5px 9px}
+  .path{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid rgba(242,237,226,.16);margin-top:22px}
+  .gate{padding:18px 14px 22px;border-right:1px solid rgba(242,237,226,.12);position:relative}
+  .gate:last-child{border-right:0}
+  .gate .gn{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.14em;color:#8FA79A;transition:color .35s var(--ease)}
+  .gate .gw{margin-top:10px;font-family:"Archivo Black",sans-serif;font-size:clamp(16px,1.7vw,24px);letter-spacing:-.02em;text-transform:uppercase;color:var(--cream)}
+  .gate .gc{margin-top:8px;font-family:"JetBrains Mono",monospace;font-size:10px;line-height:1.6;color:#8FA79A}
+  .gate i{position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--coral);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+  .gate.on i{transform:scaleX(1)}
+  .gate.on .gn{color:var(--coral)}
+  .track{margin-top:22px;border-top:1px solid rgba(242,237,226,.16)}
+  .tr{display:grid;grid-template-columns:160px 1fr;gap:20px;align-items:baseline;padding:14px 0;border-bottom:1px solid rgba(242,237,226,.12)}
+  .tr .ty{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;color:var(--jade)}
+  .tr .tn{font-family:"Archivo",sans-serif;font-weight:500;font-size:clamp(18px,2vw,26px);letter-spacing:-.02em;color:var(--cream)}
+  .tr .tn small{display:block;margin-top:4px;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#8FA79A}
+  .contact{padding:56px 0 0}
+  .foot.end{margin-top:34px}
+  .cwords{display:flex;flex-wrap:wrap;gap:0 26px;font-family:"Archivo Black",sans-serif;font-size:clamp(38px,7vw,98px);line-height:.98;letter-spacing:-.04em;text-transform:uppercase}
+  .cwords a{color:var(--cream);text-decoration:none;border-bottom:6px solid transparent;transition:border-color .3s,color .3s}
+  .cwords a:hover{color:var(--coral);border-bottom-color:var(--coral)}
+  .cwords a b{font-weight:400;color:var(--coral);font-size:.45em;vertical-align:super;margin-left:.12em}
+  @media (max-width:900px){
+    .shell{padding:0 18px}
+    .sec{padding:38px 0 0}
+    .job{grid-template-columns:30px 1fr;gap:12px;padding:20px 0}
+    .job .jtop{grid-template-columns:1fr;gap:14px}
+    .job p{margin:0}
+    .job h3{font-size:clamp(30px,9.6vw,44px)}
+    .path{grid-template-columns:1fr 1fr}
+    .gate{border-bottom:1px solid rgba(242,237,226,.12)}
+    .gate:nth-child(2n){border-right:0}
+    .gate:nth-child(5),.gate:nth-child(6){border-bottom:0}
+    .tr{grid-template-columns:1fr;gap:6px}
+    .contact{padding:34px 0 0}
+    .cwords{gap:0 16px}
+    .name{padding:22px 18px 0}
+    .name .block{width:16px;height:16px;margin-bottom:9px}
+    .nav{font-size:9px;letter-spacing:.12em}
+    .nav ul{gap:14px}
+    .bands{padding-top:26px}
+    .band{font-size:clamp(34px,10.4vw,76px)}
+    .core{margin-top:30px;padding-bottom:18px}
+    h1{font-size:clamp(26px,7.6vw,34px)}
+    .stack{padding-bottom:54px}
+    .foot{display:grid;grid-template-columns:1fr;gap:9px;margin-top:30px;font-size:12px;letter-spacing:.06em}
+    .foot span::before{content:"";width:5px;height:5px;background:var(--jade);display:inline-block;margin-right:10px;flex:0 0 auto}
+    .foot span+span::before{content:"";display:inline-block;width:5px;height:5px;background:var(--jade);margin:0 10px 0 0}
+  }
+  @media (prefers-reduced-motion:reduce){ .band{transform:none!important} }
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="nav"><ul><li>Work</li><li>Path</li><li>Stack</li><li>Track</li><li>Contact</li></ul><div>Cairo · EG</div></nav>
+</div>
+
+<div class="bands" id="bands">
+  <div class="name">
+    <span class="row"><span class="fit">Abdalrhman</span></span>
+    <span class="row two"><span class="fit">Mostafa</span><span class="block"></span></span>
+  </div>
+  <div class="band solid" data-speed="-0.06"><span>Terraform</span><span>Kubernetes</span><span>Argo CD</span><span>Jenkins</span></div>
+  <div class="band outline" data-speed="0.05"><span>GitOps</span><span>Helm</span><span>Kustomize</span><span>Docker</span><span>EKS</span></div>
+  <div class="band accent" data-speed="-0.035"><span>Prometheus</span><span>Grafana</span><span>Ansible</span><span>Linux</span></div>
+</div>
+
+<div class="core">
+  <p class="eyebrow">DevOps engineer · Cairo</p>
+  <h1>I take a merge and put it on the cluster <em>without drama</em>.</h1>
+  <p class="sub">Pipelines, GitOps syncs, overlays and the dashboards that tell you the rollout was clean. Every part of the stack is in the wall behind this line.</p>
+  <div class="cta"><a href="#">See the work</a><a class="ghost" href="#">GitHub ↗</a></div>
+</div>
+
+<div class="shell">
+  <section class="sec" id="work">
+    <div class="shead"><h2>Selected work</h2><span>Two projects</span></div>
+    <article class="job">
+      <div class="jn">01</div>
+      <div>
+        <div class="jtop"><div class="jl"><h3>Azbakeya</h3><div class="tags"><span>Next.js</span><span>ASP.NET Core</span><span>PostgreSQL 16</span><span>Dapper</span><span>Docker</span><span>GitHub Actions</span></div></div><div class="jr"><p>A second-hand book marketplace for Egypt. Next.js App Router on the front, ASP.NET Core with Dapper on the back, PostgreSQL 16 under it. Covers come from Open Library by ISBN with a 30-day cache, EAN-13 scanning puts a book in the catalogue in one pass, and the address model covers 399 districts across 27 governorates. Docker in development, GitHub Actions running unit and integration tests on every push.</p></div></div>
+      </div>
+    </article>
+    <article class="job">
+      <div class="jn">02</div>
+      <div>
+        <div class="jtop"><div class="jl"><h3>PayOps</h3><div class="tags"><span>Jenkins</span><span>Argo CD</span><span>Kustomize</span><span>Helm</span><span>ECR</span><span>Prometheus</span><span>Grafana</span></div></div><div class="jr"><p>Payments and e-commerce across three repositories: the payment API, the storefront and financial backend, and one shared GitOps repo. Jenkins workflows build and test each service, images land in ECR, Argo CD reconciles the cluster from the GitOps repo with a Kustomize overlay per environment, and Prometheus and Grafana are installed and managed with Helm so the rollout has a dashboard the moment it lands.</p></div></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="sec" id="path">
+    <div class="shead"><h2>The path</h2><span>Six gates</span></div>
+    <div class="path" id="pathgrid">
+      <div class="gate"><i></i><div class="gn">01</div><div class="gw">git push</div><div class="gc">GitHub Actions fires</div></div>
+      <div class="gate"><i></i><div class="gn">02</div><div class="gw">build</div><div class="gc">Jenkins restores, compiles</div></div>
+      <div class="gate"><i></i><div class="gn">03</div><div class="gw">test</div><div class="gc">unit and integration</div></div>
+      <div class="gate"><i></i><div class="gn">04</div><div class="gw">image</div><div class="gc">Docker build to ECR</div></div>
+      <div class="gate"><i></i><div class="gn">05</div><div class="gw">Argo CD</div><div class="gc">GitOps sync, overlays</div></div>
+      <div class="gate"><i></i><div class="gn">06</div><div class="gw">Kubernetes</div><div class="gc">EKS rollout, metrics</div></div>
+    </div>
+  </section>
+</div>
+
+<div class="shell">
+  <section class="stack">
+    <div class="stackhead"><h2>The wall</h2><span>Seven groups</span></div>
+    <div class="words">
+      <span class="word">Jenkins<i>01</i></span>
+      <span class="word">Argo CD<i>01</i></span>
+      <span class="word">GitHub Actions<i>01</i></span>
+      <span class="word">Docker<i>02</i></span>
+      <span class="word">Kubernetes<i>02</i></span>
+      <span class="word">Helm<i>02</i></span>
+      <span class="word">Kustomize<i>02</i></span>
+      <span class="word">Terraform<i>03</i></span>
+      <span class="word">Ansible<i>03</i></span>
+      <span class="word">Vagrant<i>03</i></span>
+      <span class="word">AWS<i>04</i></span>
+      <span class="word">Prometheus<i>05</i></span>
+      <span class="word">Grafana<i>05</i></span>
+      <span class="word">Linux<i>06</i></span>
+      <span class="word">Bash<i>06</i></span>
+      <span class="word">C#<i>07</i></span>
+      <span class="word">ASP.NET Core<i>07</i></span>
+      <span class="word">SQL<i>07</i></span>
+    </div>
+    <div class="foot"><span>DEPI DevOps 2026</span><span>DEPI .NET 2025</span><span>NTI AWS Academy</span><span>B.Sc. ECE · 3.39</span></div>
+  </section>
+
+  <section class="sec" id="track">
+    <div class="shead"><h2>Track</h2><span>Where it was learned</span></div>
+    <div class="track">
+      <div class="tr"><div class="ty">2026 - now</div><div class="tn">DEPI DevOps<small>Ministry of Communications track: pipelines, containers, IaC, monitoring</small></div></div>
+      <div class="tr"><div class="ty">2025</div><div class="tn">DEPI Full Stack .NET<small>ASP.NET Core, SQL, the other side of the deploy</small></div></div>
+      <div class="tr"><div class="ty">2026</div><div class="tn">NTI AWS Academy<small>Cloud fundamentals on AWS</small></div></div>
+      <div class="tr"><div class="ty">2023 - now</div><div class="tn">B.Sc. Electronics and Communications Engineering<small>HTI - GPA 3.39 / 4</small></div></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="shead"><h2>Elsewhere</h2><span>Cairo, Egypt</span></div>
+    <div class="cwords">
+      <a href="https://github.com/abdalrhman-mostafa" target="_blank" rel="noreferrer">GitHub<b>&#8599;</b></a>
+      <a href="https://www.linkedin.com/in/abdalrhman-mostafa2" target="_blank" rel="noreferrer">LinkedIn<b>&#8599;</b></a>
+    </div>
+    <div class="foot end"><span>Built on the stack it describes</span><span>Cairo, Egypt</span><span>2026</span></div>
+  </section>
+</div>
+
+<script>
+  function fit(){
+    [].slice.call(document.querySelectorAll('.name .row')).forEach(function(row){
+      var el = row.querySelector('.fit'); if (!el) return;
+      el.style.display = 'inline-block'; el.style.width = 'auto';
+      var block = row.querySelector('.block');
+      var gap = block ? parseFloat(getComputedStyle(row).gap || '0') : 0;
+      var avail = row.clientWidth - (block ? block.offsetWidth + gap : 0) - 8;
+      if (avail < 60) avail = row.clientWidth - 8;
+      el.style.fontSize = '100px';
+      var w0 = el.getBoundingClientRect().width;
+      var size = w0 > 0 ? Math.min(400, Math.max(24, 100 * avail / w0)) : 100;
+      el.style.fontSize = size + 'px';
+      var g = 0;
+      while (g++ < 8 && el.getBoundingClientRect().width > avail){ size = Math.max(24, size * 0.97); el.style.fontSize = size + 'px'; }
+      el.style.fontSize = Math.floor(size) + 'px';
+    });
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  addEventListener('resize', fit); fit();
+
+  var gates = [].slice.call(document.querySelectorAll('.gate'));
+  if (gates.length){
+    var reduceG = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceG){ gates[0].classList.add('on'); }
+    else {
+      var STEPG = 1300, t0g = performance.now();
+      (function tickG(now){
+        var i = Math.floor((now - t0g) / STEPG) % gates.length;
+        for (var k = 0; k < gates.length; k++) gates[k].classList.toggle('on', k === i);
+        requestAnimationFrame(tickG);
+      })(performance.now());
+    }
+  }
+
+  var bands = [].slice.call(document.querySelectorAll('.band'));
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce){
+    var offsets = bands.map(function(b, i){ return { el: b, speed: parseFloat(b.dataset.speed), base: i * 40 }; });
+    var y = 0, target = 0;
+    addEventListener('scroll', function(){ target = scrollY; }, { passive: true });
+    (function loop(){
+      y += (target - y) * 0.08;
+      offsets.forEach(function(o, i){
+        var dir = i % 2 === 0 ? -1 : 1;
+        o.el.style.transform = 'translate3d(' + (o.base + y * o.speed * dir * 0.5) + 'px,0,0)';
+      });
+      requestAnimationFrame(loop);
+    })();
+  }
+</script>
+</body>
+</html>
