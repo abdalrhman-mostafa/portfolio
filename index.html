@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500&family=Archivo+Narrow:wght@600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<script>document.documentElement.className+=" js";</script>
 <style>
   :root{
     --forest:#0A1F16;
@@ -23,27 +24,35 @@
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--forest);color:var(--cream)}
   body{font-family:"Archivo",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  html{scroll-behavior:smooth}
+  section[id],div[id="bands"]{scroll-margin-top:26px}
 
   .shell{max-width:var(--shell);margin:0 auto;padding:0 40px;position:relative;z-index:2}
   .nav{display:flex;justify-content:space-between;align-items:center;padding:24px 0 0;font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#7E9A8C}
   .nav b{color:var(--cream);font-weight:400}
   .nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0}
+  .nav a{color:inherit;text-decoration:none;position:relative;padding-bottom:3px;transition:color .3s var(--ease)}
+  .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--coral);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+  .nav a:hover,.nav a:focus-visible{color:var(--cream)}
+  .nav a:hover::after,.nav a:focus-visible::after{transform:scaleX(1)}
 
 
   .name{padding:30px 40px 0;position:relative;z-index:4}
   .name .row{display:block;overflow:hidden;padding-bottom:.02em}
-  .name .row>span{display:block;transform:translateY(112%);animation:rise 1.05s var(--ease) forwards}
+  .name .row>span{display:block;transform:translateY(112%);opacity:0;animation:rise 1.05s var(--ease) forwards}
   .name .row:nth-child(2)>span{animation-delay:.08s}
-  @keyframes rise{to{transform:none}}
+  @keyframes rise{to{transform:none;opacity:1}}
   .name .fit{display:inline-block;white-space:nowrap;font-family:"Archivo Black",sans-serif;font-weight:400;line-height:.84;letter-spacing:-.05em;text-transform:uppercase;color:var(--cream)}
   .name .row.two{display:flex;align-items:flex-end;gap:.1em}
-  .name .block{flex:0 0 auto;width:26px;height:26px;background:var(--coral);margin-bottom:14px;transform:translateY(112%);animation:rise 1.05s var(--ease) .16s forwards}
+  .name .block{flex:0 0 auto;width:26px;height:26px;background:var(--coral);margin-bottom:14px;transform:translateY(112%);opacity:0;animation:rise 1.05s var(--ease) .16s forwards}
   .bands{position:relative;padding:22px 0 0;overflow:hidden}
   .band{white-space:nowrap;font-family:"Archivo Narrow",Archivo,sans-serif;font-weight:600;font-size:clamp(58px,8.8vw,136px);line-height:.94;letter-spacing:-.01em;text-transform:uppercase;will-change:transform}
   .band.solid{color:var(--jade)}
   .band.outline{color:transparent;-webkit-text-stroke:.017em rgba(242,237,226,.34)}
   .band.accent{color:transparent;-webkit-text-stroke:.017em rgba(255,107,74,.85)}
-  .band span{margin-right:.18em}
+  .band span{margin-right:.18em;display:inline-block}
+  .js .band span{opacity:0;animation:wordIn .95s var(--ease) forwards;animation-delay:calc(var(--d,240) * 1ms)}
+  @keyframes wordIn{from{opacity:0;transform:translate3d(0,62%,0)}to{opacity:1;transform:none}}
 
   .core{position:relative;z-index:3;margin:46px auto 0;max-width:760px;text-align:center;padding:0 20px 26px}
   .eyebrow{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--jade);margin:0 0 16px}
@@ -53,6 +62,15 @@
   .cta{display:inline-flex;gap:10px;margin-top:24px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
   .cta a{color:var(--forest);background:var(--coral);text-decoration:none;padding:11px 18px}
   .cta a.ghost{background:transparent;color:var(--cream);border:1px solid rgba(242,237,226,.3)}
+  .cta a{transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease)}
+  .cta a:hover{transform:translate3d(0,-2px,0)}
+  .cta a.ghost:hover{border-color:var(--coral);color:var(--coral)}
+  .js .core>*{opacity:0;transform:translate3d(0,16px,0);animation:coreIn .8s var(--ease) forwards}
+  .js .core>*:nth-child(1){animation-delay:.40s}
+  .js .core>*:nth-child(2){animation-delay:.48s}
+  .js .core>*:nth-child(3){animation-delay:.56s}
+  .js .core>*:nth-child(4){animation-delay:.66s}
+  @keyframes coreIn{to{opacity:1;transform:none}}
 
   .stack{padding:30px 0 90px}
   .stackhead{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(242,237,226,.16);padding-top:18px}
@@ -79,14 +97,17 @@
   .tags{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:18px;font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#9FB6A8}
   .tags span{border:1px solid rgba(242,237,226,.2);padding:5px 9px}
   .path{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid rgba(242,237,226,.16);margin-top:22px}
-  .gate{padding:18px 14px 22px;border-right:1px solid rgba(242,237,226,.12);position:relative}
+  .gate{padding:18px 14px 22px;border-right:1px solid rgba(242,237,226,.12);position:relative;transition:background .5s var(--ease)}
   .gate:last-child{border-right:0}
   .gate .gn{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.14em;color:#8FA79A;transition:color .35s var(--ease)}
-  .gate .gw{margin-top:10px;font-family:"Archivo Black",sans-serif;font-size:clamp(16px,1.7vw,24px);letter-spacing:-.02em;text-transform:uppercase;color:var(--cream)}
+  .gate .gw{margin-top:10px;font-family:"Archivo Black",sans-serif;font-size:clamp(16px,1.7vw,24px);letter-spacing:-.02em;text-transform:uppercase;color:var(--cream);transition:color .4s var(--ease)}
   .gate .gc{margin-top:8px;font-family:"JetBrains Mono",monospace;font-size:10px;line-height:1.6;color:#8FA79A}
   .gate i{position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--coral);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
   .gate.on i{transform:scaleX(1)}
   .gate.on .gn{color:var(--coral)}
+  .gate.on .gw{color:var(--coral)}
+  .gate.on{background:rgba(255,107,74,.085)}
+  .gate.on .gc{color:#C3D3C8}
   .track{margin-top:22px;border-top:1px solid rgba(242,237,226,.16)}
   .tr{display:grid;grid-template-columns:160px 1fr;gap:20px;align-items:baseline;padding:14px 0;border-bottom:1px solid rgba(242,237,226,.12)}
   .tr .ty{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;color:var(--jade)}
@@ -98,6 +119,8 @@
   .cwords a{color:var(--cream);text-decoration:none;border-bottom:6px solid transparent;transition:border-color .3s,color .3s}
   .cwords a:hover{color:var(--coral);border-bottom-color:var(--coral)}
   .cwords a b{font-weight:400;color:var(--coral);font-size:.45em;vertical-align:super;margin-left:.12em}
+  .js .rv{opacity:0;transform:translate3d(0,22px,0)}
+  .js .rv.in{opacity:1;transform:none;transition:opacity .6s var(--ease) calc(var(--d,0) * 1ms),transform .75s var(--ease) calc(var(--d,0) * 1ms)}
   @media (max-width:900px){
     .shell{padding:0 18px}
     .sec{padding:38px 0 0}
@@ -125,12 +148,17 @@
     .foot span::before{content:"";width:5px;height:5px;background:var(--jade);display:inline-block;margin-right:10px;flex:0 0 auto}
     .foot span+span::before{content:"";display:inline-block;width:5px;height:5px;background:var(--jade);margin:0 10px 0 0}
   }
-  @media (prefers-reduced-motion:reduce){ .band{transform:none!important} }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .band{transform:none!important}
+    .js .rv,.js .rv.in{opacity:1!important;transform:none!important;transition:none!important}
+    .js .name .row>span,.js .name .block,.js .band span,.js .core>*{animation:none!important;opacity:1!important;transform:none!important}
+  }
 </style>
 </head>
 <body>
 <div class="shell">
-  <nav class="nav"><ul><li>Work</li><li>Path</li><li>Stack</li><li>Track</li><li>Contact</li></ul><div>Cairo · EG</div></nav>
+  <nav class="nav" aria-label="Sections"><ul><li><a href="#work">Work</a></li><li><a href="#path">Path</a></li><li><a href="#stack">Stack</a></li><li><a href="#track">Track</a></li><li><a href="#contact">Contact</a></li></ul><div>Cairo · EG</div></nav>
 </div>
 
 <div class="bands" id="bands">
@@ -147,7 +175,7 @@
   <p class="eyebrow">DevOps engineer · Cairo</p>
   <h1>I take a merge and put it on the cluster <em>without drama</em>.</h1>
   <p class="sub">Pipelines, GitOps syncs, overlays and the dashboards that tell you the rollout was clean. Every part of the stack is in the wall behind this line.</p>
-  <div class="cta"><a href="#">See the work</a><a class="ghost" href="#">GitHub ↗</a></div>
+  <div class="cta"><a href="#work">See the work</a><a class="ghost" href="https://github.com/abdalrhman-mostafa" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
 </div>
 
 <div class="shell">
@@ -181,7 +209,7 @@
 </div>
 
 <div class="shell">
-  <section class="stack">
+  <section class="stack" id="stack">
     <div class="stackhead"><h2>The wall</h2><span>Seven groups</span></div>
     <div class="words">
       <span class="word">Jenkins<i>01</i></span>
@@ -247,12 +275,48 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   addEventListener('resize', fit); fit();
 
+  var reduceAll = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // stagger each wall word on entry: later band, later word, later start
+  [].slice.call(document.querySelectorAll('.band')).forEach(function(band, bi){
+    [].slice.call(band.children).forEach(function(word, wi){
+      word.style.setProperty('--d', 220 + bi * 110 + wi * 55);
+    });
+  });
+
+  // reveal sections as they come into view
+  (function(){
+    var sets = ['.shead','.job','.gate','.stackhead','.words','.tr','.cwords','.foot'];
+    var els = [];
+    sets.forEach(function(sel){
+      [].slice.call(document.querySelectorAll(sel)).forEach(function(el){
+        if (els.indexOf(el) === -1) els.push(el);
+      });
+    });
+    els.forEach(function(el){
+      el.classList.add('rv');
+      var sibs = [].slice.call(el.parentNode.children).filter(function(c){ return c.classList.contains('rv'); });
+      var i = sibs.indexOf(el);
+      el.style.setProperty('--d', Math.min(i < 0 ? 0 : i, 6) * 70);
+    });
+    if (reduceAll || !('IntersectionObserver' in window)){
+      els.forEach(function(el){ el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px', threshold: 0.06 });
+    els.forEach(function(el){ io.observe(el); });
+  })();
+
   var gates = [].slice.call(document.querySelectorAll('.gate'));
   if (gates.length){
     var reduceG = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduceG){ gates[0].classList.add('on'); }
     else {
-      var STEPG = 1300, t0g = performance.now();
+      var STEPG = 1150, t0g = performance.now();
       (function tickG(now){
         var i = Math.floor((now - t0g) / STEPG) % gates.length;
         for (var k = 0; k < gates.length; k++) gates[k].classList.toggle('on', k === i);
@@ -268,10 +332,10 @@
     var y = 0, target = 0;
     addEventListener('scroll', function(){ target = scrollY; }, { passive: true });
     (function loop(){
-      y += (target - y) * 0.08;
+      y += (target - y) * 0.12;
       offsets.forEach(function(o, i){
         var dir = i % 2 === 0 ? -1 : 1;
-        o.el.style.transform = 'translate3d(' + (o.base + y * o.speed * dir * 0.5) + 'px,0,0)';
+        o.el.style.transform = 'translate3d(' + (o.base + y * o.speed * dir * 1.3) + 'px,0,0)';
       });
       requestAnimationFrame(loop);
     })();
